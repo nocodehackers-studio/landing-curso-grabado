@@ -331,7 +331,7 @@ footer { padding: 48px 0 56px; }
 .tag--purple { background: var(--purple); color: var(--nch-black); }
 .tag--orange { background: var(--orange); color: var(--nch-black); }
 
-/* Banner Black Friday (urgencia → lima) */
+/* Banner de oferta (urgencia → lima) */
 .promo { background: var(--lime); color: var(--nch-black); }
 .promo-in { display: flex; align-items: center; justify-content: center; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
 .promo-off { background: var(--nch-black); color: var(--nch-white); border-radius: 100px; padding: 8px 14px; font-size: 13px; line-height: 1; white-space: nowrap; }
@@ -1017,7 +1017,7 @@ details.reto:nth-of-type(n+7) .num { color: var(--purple); }
 }
 
 /* ============================================================
-   Lima reservado SOLO para CTA / urgencia (banner Black Friday,
+   Lima reservado SOLO para CTA / urgencia (banner de oferta,
    .btn--lime, hover del botón secundario, etiqueta de descuento).
    Todo lo demás pasa a neutros del sistema.
    ============================================================ */
@@ -1369,12 +1369,12 @@ details.reto:nth-of-type(n+7) .num { color: var(--purple); }
 #instructor .ins-photo { aspect-ratio: 4 / 5; }
 @media (max-width: 900px) { #instructor .ins-photo { aspect-ratio: 1 / 1; } }
 
-/* Banner Black Friday en móvil: una sola línea → "BF · 50% OFF" + contador, de lado a lado */
+/* Banner de pre-venta en móvil: una sola línea → "Pre-venta · 25% OFF" + contador, de lado a lado */
 @media (max-width: 640px) {
   .promo-in { flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
   .promo-txt, .promo-alarm { display: none; }
   .promo-off { padding: 7px 11px; font-size: 12px; }
-  .promo-off::before { content: "BF · "; }
+  .promo-off::before { content: "Pre-venta · "; }
   .promo-count { gap: 8px; padding: 7px 11px; font-size: 11px; }
   .promo-count b { font-size: 13px; }
 }
@@ -1459,10 +1459,10 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
 
 <!-- NAV ─────────────────────────────────────────── -->
 <header class="nav">
-  <div class="promo" id="promo" data-end="2026-11-29T23:59:59+01:00" role="region" aria-label="Oferta única de pre-venta y Black Friday">
+  <div class="promo" id="promo" data-end="2026-12-06T23:59:59+01:00" role="region" aria-label="Oferta de pre-venta">
     <div class="wrap promo-in">
-      <span class="promo-off">50% OFF</span>
-      <span class="promo-txt">Pre-venta + Black Friday = Oferta única</span>
+      <span class="promo-off">25% OFF</span>
+      <span class="promo-txt">Pre-venta abierta: AI Product Builder</span>
       <div class="promo-count" role="timer" aria-label="Tiempo restante de la oferta">
         <span class="promo-alarm" aria-hidden="true">⏰</span>
         <span><b data-u="d">00</b> días</span>
@@ -1481,7 +1481,7 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
       <a href="#testimonios">Testimonios</a>
       <a href="#precio">Precio</a>
     </nav>
-    <a href="#precio" class="btn" data-checkout>Comprar Pre-venta 50%</a>
+    <a href="#precio" class="btn" data-checkout>Comprar Pre-venta 25%</a>
   </div>
 </header>
 
@@ -2153,8 +2153,8 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
     <article class="plan plan--main plan--one">
       <div class="plan-l">
         <span class="plan-chip">Pago único</span>
-        <div class="price"><s class="price-old" aria-label="Precio anterior 200 euros">200 €</s><span class="price-new" aria-label="Precio ahora 100 euros">100 €</span></div>
-        <span class="price-off">−50 % Black Friday</span>
+        <div class="price"><s class="price-old" aria-label="Precio anterior 200 euros">200 €</s><span class="price-new" aria-label="Precio ahora 150 euros">150 €</span></div>
+        <span class="price-off">−25 % Pre-venta</span>
         <p>Pre-venta del curso AI Product Builder. Pagas ahora y recibes el acceso al curso completo en cuanto esté listo.</p>
       </div>
       <ul class="plan-r">
@@ -2295,12 +2295,12 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
 </dialog>
 
 <script>
-  // Enlace de compra del curso individual (academia de NocodeHackers, con el cupón 50-OFF aplicado):
+  // Enlace de compra del curso individual (academia de NocodeHackers, con el cupón 25-OFF de pre-venta aplicado):
   // todos los botones marcados con data-checkout apuntarán a ella. Mientras esté vacío,
   // llevan a la sección de precios.
-  const CHECKOUT_URL = 'https://academia.nocodehackers.es/programa/a5e698a3-a499-4781-9dea-d26c9fea1075?plan=9e674e09-3e6e-4d1f-a362-2e3987860d8b&code=50-OFF';
+  const CHECKOUT_URL = 'https://academia.nocodehackers.es/programa/a5e698a3-a499-4781-9dea-d26c9fea1075/comprar?plan=9e674e09-3e6e-4d1f-a362-2e3987860d8b&code=25-OFF';
 
-  // Cuenta atrás del banner: termina el 27 de noviembre de 2026 a las 23:59:59 (hora de Madrid).
+  // Cuenta atrás del banner: termina el domingo 6 de diciembre de 2026 a las 23:59:59 (hora de Madrid).
   // Al acabar, el banner desaparece solo.
   (function () {
     const promo = document.getElementById('promo');
