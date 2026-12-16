@@ -50,7 +50,7 @@
   --section: clamp(64px, 9vw, 112px);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   font-family: var(--font);
   font-size: 16px;
@@ -331,20 +331,6 @@ footer { padding: 48px 0 56px; }
 .tag--purple { background: var(--purple); color: var(--nch-black); }
 .tag--orange { background: var(--orange); color: var(--nch-black); }
 
-/* Banner Black Friday (urgencia → lima) */
-.promo { background: var(--lime); color: var(--nch-black); }
-.promo-in { display: flex; align-items: center; justify-content: center; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
-.promo-off { background: var(--nch-black); color: var(--nch-white); border-radius: 100px; padding: 8px 14px; font-size: 13px; line-height: 1; white-space: nowrap; }
-.promo-txt { font-size: 15px; line-height: 1.15; }
-.promo-count { display: flex; gap: 14px; background: var(--nch-black); color: var(--nch-white); border-radius: var(--r-btn); padding: 10px 16px; font-size: 13px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.promo-count b { font-weight: 400; font-size: 15px; }
-.promo[hidden] { display: none; }
-@media (max-width: 640px) {
-  .promo-in { gap: 8px 12px; padding-top: 8px; padding-bottom: 8px; }
-  .promo-txt { font-size: 13px; flex-basis: 100%; order: 3; text-align: center; }
-  .promo-count { gap: 10px; padding: 8px 12px; font-size: 12px; }
-  .promo-off { padding: 7px 12px; font-size: 12px; }
-}
 
 /* Hero */
 .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -698,8 +684,6 @@ details.reto:nth-of-type(n+7) .num { color: var(--purple); }
   .feat { padding: 26px; }
 }
 
-.promo-alarm { font-size: 15px; line-height: 1; }
-@media (max-width: 640px) { .promo-alarm { font-size: 13px; } .promo-count { gap: 8px; } }
 
 /* Presentamos + Qué incluye: una sola sección sobre fondo blanco */
 .intro { background: var(--bg-1); color: var(--nch-black); padding: clamp(56px, 8vw, 104px) 0 var(--section); }
@@ -1017,7 +1001,7 @@ details.reto:nth-of-type(n+7) .num { color: var(--purple); }
 }
 
 /* ============================================================
-   Lima reservado SOLO para CTA / urgencia (banner Black Friday,
+   Lima reservado SOLO para CTA / urgencia (banner de oferta,
    .btn--lime, hover del botón secundario, etiqueta de descuento).
    Todo lo demás pasa a neutros del sistema.
    ============================================================ */
@@ -1369,17 +1353,6 @@ details.reto:nth-of-type(n+7) .num { color: var(--purple); }
 #instructor .ins-photo { aspect-ratio: 4 / 5; }
 @media (max-width: 900px) { #instructor .ins-photo { aspect-ratio: 1 / 1; } }
 
-/* Banner Black Friday en móvil: una sola línea → "BF · 50% OFF" + contador, de lado a lado */
-@media (max-width: 640px) {
-  .promo-in { flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
-  .promo-txt, .promo-alarm { display: none; }
-  .promo-off { padding: 7px 11px; font-size: 12px; }
-  .promo-off::before { content: "BF · "; }
-  .promo-count { gap: 8px; padding: 7px 11px; font-size: 11px; }
-  .promo-count b { font-size: 13px; }
-}
-@media (max-width: 359px) { .promo-count { gap: 5px; padding: 7px 8px; font-size: 10px; } .promo-count b { font-size: 12px; } }
-
 /* Presentamos: escritura sin cursor */
 .tw-ch.cur::after, .tw-start::before { content: none; display: none; }
 
@@ -1459,19 +1432,6 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
 
 <!-- NAV ─────────────────────────────────────────── -->
 <header class="nav">
-  <div class="promo" id="promo" data-end="2026-11-29T23:59:59+01:00" role="region" aria-label="Oferta única de pre-venta y Black Friday">
-    <div class="wrap promo-in">
-      <span class="promo-off">50% OFF</span>
-      <span class="promo-txt">Pre-venta + Black Friday = Oferta única</span>
-      <div class="promo-count" role="timer" aria-label="Tiempo restante de la oferta">
-        <span class="promo-alarm" aria-hidden="true">⏰</span>
-        <span><b data-u="d">00</b> días</span>
-        <span><b data-u="h">00</b> h</span>
-        <span><b data-u="m">00</b> min</span>
-        <span><b data-u="s">00</b> s</span>
-      </div>
-    </div>
-  </div>
   <div class="wrap nav-inner">
     <a href="#" class="nav-logo" aria-label="NocodeHackers, inicio"><img src="assets/nch-logo.svg" alt="NocodeHackers" /></a>
     <nav class="nav-links" aria-label="Secciones">
@@ -1481,7 +1441,7 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
       <a href="#testimonios">Testimonios</a>
       <a href="#precio">Precio</a>
     </nav>
-    <a href="#precio" class="btn" data-checkout>Comprar Pre-venta 50%</a>
+    <a href="#precio" class="btn" data-checkout>Empezar el curso</a>
   </div>
 </header>
 
@@ -2153,9 +2113,8 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
     <article class="plan plan--main plan--one">
       <div class="plan-l">
         <span class="plan-chip">Pago único</span>
-        <div class="price"><s class="price-old" aria-label="Precio anterior 200 euros">200 €</s><span class="price-new" aria-label="Precio ahora 100 euros">100 €</span></div>
-        <span class="price-off">−50 % Black Friday</span>
-        <p>Pre-venta del curso AI Product Builder. Pagas ahora y recibes el acceso al curso completo en cuanto esté listo.</p>
+        <div class="price"><span class="price-new" aria-label="Precio 200 euros">200 €</span></div>
+        <p>Acceso completo al curso AI Product Builder.</p>
       </div>
       <ul class="plan-r">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>10 módulos con entregable</li>
@@ -2187,8 +2146,8 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
     </div>
     <div class="guar-copy">
       <h2>Pruébalo 30 días, sin riesgo</h2>
-      <p class="guar-lead">Tus 30 días empiezan cuando tienes acceso al curso completo. Úsalo, construye tu producto y comprueba si es para ti.</p>
-      <p class="guar-small">Si no es lo que esperabas, escríbenos dentro de esos 30 días y te devolvemos el importe. En el peor de los casos, dedicas unas tardes a aprender algo nuevo y recuperas tu dinero.</p>
+      <p class="guar-lead">Entras al curso completo desde el primer día. Úsalo, construye tu producto y comprueba si es para ti.</p>
+      <p class="guar-small">Si no es lo que esperabas, escríbenos dentro de los primeros 30 días y te devolvemos el importe. En el peor de los casos, dedicas unas tardes a aprender algo nuevo y recuperas tu dinero.</p>
     </div>
   </div>
 </section>
@@ -2251,7 +2210,7 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
       </details>
       <details name="faq">
         <summary>¿Si no estoy satisfecho, me devolvéis el dinero?<span class="fx" aria-hidden="true"></span></summary>
-        <div class="a"><p>Tienes 30 días desde que accedes al curso completo: si no es lo que esperabas, escríbenos a <a href="mailto:hola@nocodehackers.es">hola@nocodehackers.es</a> y te devolvemos el importe.</p></div>
+        <div class="a"><p>Tienes 30 días desde la compra: si el curso no es lo que esperabas, escríbenos a <a href="mailto:hola@nocodehackers.es">hola@nocodehackers.es</a> y te devolvemos el importe.</p></div>
       </details>
       <details name="faq">
         <summary>¿Quién está detrás del curso?<span class="fx" aria-hidden="true"></span></summary>
@@ -2295,32 +2254,10 @@ button.vid-slot:focus-visible { outline: 2px solid var(--nch-black); outline-off
 </dialog>
 
 <script>
-  // Enlace de compra del curso individual (200 €). Pega aquí la URL de Stripe cuando la tengas:
+  // Enlace de compra del curso individual (academia de NocodeHackers):
   // todos los botones marcados con data-checkout apuntarán a ella. Mientras esté vacío,
   // llevan a la sección de precios.
-  const CHECKOUT_URL = 'https://buy.stripe.com/eVqfZjbl8fMBdC9bgT8Zq0I?prefilled_promo_code=50-OFF';
-
-  // Cuenta atrás del banner: termina el 27 de noviembre de 2026 a las 23:59:59 (hora de Madrid).
-  // Al acabar, el banner desaparece solo.
-  (function () {
-    const promo = document.getElementById('promo');
-    if (!promo) return;
-    const end = new Date(promo.dataset.end).getTime();
-    const el = u => promo.querySelector('[data-u="' + u + '"]');
-    const pad = n => String(n).padStart(2, '0');
-    function tick() {
-      const diff = end - Date.now();
-      if (isNaN(end) || diff <= 0) { promo.hidden = true; return false; }
-      el('d').textContent = pad(Math.floor(diff / 864e5));
-      el('h').textContent = pad(Math.floor(diff % 864e5 / 36e5));
-      el('m').textContent = pad(Math.floor(diff % 36e5 / 6e4));
-      el('s').textContent = pad(Math.floor(diff % 6e4 / 1e3));
-      return true;
-    }
-    if (tick()) {
-      const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000);
-    }
-  })();
+  const CHECKOUT_URL = 'https://academia.nocodehackers.es/programa/a5e698a3-a499-4781-9dea-d26c9fea1075/comprar?plan=9e674e09-3e6e-4d1f-a362-2e3987860d8b';
 
   // Vídeo del tráiler: archivo propio (.mp4) o URL de YouTube / Vimeo.
   // Mientras esté vacío, el botón «Ver tráiler» abre un aviso en vez de un vídeo.
